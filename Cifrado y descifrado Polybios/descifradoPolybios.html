@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descifrado Polybios</title>
+</head>
+<body>
+
+<script>
+    //1. Definir la tabla del alfabeto
+    const tablaPolybios = {
+        "A":"11","B":"12","C":"13","D":"14","E":"15",
+        "F":"21","G":"22","H":"23","I":"24","J":"24","K":"25",
+        "L":"31","M":"32","N":"33","O":"34","P":"35",
+        "Q":"41","R":"42","S":"43","T":"44","U":"45",
+        "V":"51","W":"52","X":"53","Y":"54","Z":"55"
+    };
+
+    //2. Crear la tabla inversa (números → letras)
+    const tablaInversa = {};
+    for (let letra in tablaPolybios) { 
+        tablaInversa[tablaPolybios[letra]] = letra;
+    }
+
+    //3. Función de Descifrado
+    function descifrar(texto) {
+        let resultado = "";
+        //3.1 Dividir en bloques (separados por espacios)
+        let bloques = texto.trim().split(" ");
+
+        //3.2 Recorrer cada bloque
+        for (let bloque of bloques) {
+            //3.3 Búsqueda del bloque en la tabla inversa
+            let letra = tablaInversa[bloque];
+            //3.4 Si existe, añadir la letra correspondiente
+            if (letra) {
+                resultado += letra;
+            } else {
+                // 🔹 Si no existe, agregamos un espacio
+                resultado += " ";
+            }
+        }
+        //3.5 Se entrega el resultado
+        return resultado;
+    }
+
+    //4. Escribir el texto de ejemplo
+    let mensajeCifrado = "23 34 31 11  32 45 33 14 34"; // doble espacio para separar "HOLA" y "MUNDO"
+    console.log("Mensaje cifrado: " + mensajeCifrado);
+
+    let descifrado = descifrar(mensajeCifrado);
+    console.log("Mensaje descifrado: " + descifrado);
+</script>
+</body>
+</html>

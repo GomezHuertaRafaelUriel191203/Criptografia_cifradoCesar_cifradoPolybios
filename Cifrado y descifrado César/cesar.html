@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewpoint" content="width=device-width, initial-scale=1.0">
+  <title>Cifrado César</title>
+</head>
+<body>
+  <script>
+    let abecedario = ["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z"];
+    let texto_original = prompt("Ingresa un texto en minusculas");
+    let key = parseInt(prompt("Ingresa la llave"));
+    let texto_encriptado = [];
+    let texto_desencriptado = [];
+
+    // ---- FUNCION CIFRADO ----
+    function cifrar(texto, key) {
+      let resultado = [];
+      texto = texto.split(""); // separa en letras
+
+      for (let element of texto) {
+        let index = abecedario.indexOf(element);
+
+        if (element != " ") {
+          if (index + key >= abecedario.length) {
+            resultado.push(abecedario[(index + key) - abecedario.length]);
+          } else {
+            resultado.push(abecedario[index + key]);
+          }
+        } else {
+          resultado.push(element); // deja los espacios igual
+        }
+      }
+      return resultado.join("");
+    }
+
+    // ---- FUNCION DESCIFRADO ----
+    function descifrar(texto, key) {
+      let resultado = [];
+      texto = texto.split("");
+
+      for (let element of texto) {
+        let index = abecedario.indexOf(element);
+
+        if (element != " ") {
+          if (index - key < 0) {
+            resultado.push(abecedario[(index - key) + abecedario.length]);
+          } else {
+            resultado.push(abecedario[index - key]);
+          }
+        } else {
+          resultado.push(element);
+        }
+      }
+      return resultado.join("");
+    }
+
+    // Llamamos las funciones
+    texto_encriptado = cifrar(texto_original, key);
+    texto_desencriptado = descifrar(texto_encriptado, key);
+
+    alert("Texto encriptado: " + texto_encriptado);
+    alert("Texto desencriptado: " + texto_desencriptado);
+  </script>
+</body>
+</html>
